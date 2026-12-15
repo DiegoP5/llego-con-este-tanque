@@ -1,0 +1,964 @@
+/*
+GUÍA PARA LEER ESTE ARCHIVO
+CSS cambia la apariencia de los elementos del HTML.
+.nombre selecciona una clase; h1 selecciona una etiqueta.
+A B selecciona B dentro de A; A > B solo hijos directos; A + B el hermano siguiente.
+:hover se aplica al pasar el mouse; :focus-visible al mostrar el foco del teclado.
+:empty selecciona elementos vacíos; :has(...) busca un descendiente que coincida.
+::after y ::before crean partes decorativas sin agregarlas al HTML.
+Cada regla tiene un selector y, entre llaves, propiedades con sus valores.
+var(--nombre) reutiliza un color definido en :root.
+margin es espacio por fuera; padding es espacio por dentro.
+Con dos valores de espacio: primero arriba/abajo, luego izquierda/derecha.
+Las reglas posteriores pueden ajustar las anteriores según su especificidad.
+Mantenemos ese orden para conservar el diseño actual.
+*/
+
+
+/* Colores reutilizables y configuración general de la página. */
+:root {
+  /* Guardamos un color con este nombre para reutilizarlo con var(). */
+  --azul-oscuro: #142e4c;
+  /* Guardamos un color con este nombre para reutilizarlo con var(). */
+  --gris-azulado: #52677e;
+  /* Guardamos un color con este nombre para reutilizarlo con var(). */
+  --azul: #245cba;
+  /* Guardamos un color con este nombre para reutilizarlo con var(). */
+  --borde-claro: #d9e5f1;
+  /* Guardamos un color con este nombre para reutilizarlo con var(). */
+  --celeste: #eef5fc;
+  /* Guardamos un color con este nombre para reutilizarlo con var(). */
+  --blanco: #fff;
+  /* Familia de letra; si falta la primera, se usa la siguiente. */
+  font-family: Arial,Helvetica,sans-serif;
+  /* Color del texto. */
+  color: var(--azul-oscuro);
+  /* Fondo del elemento. */
+  background: #f9fcff;
+  /* Evita que el navegador invente variantes de la fuente. */
+  font-synthesis: none;
+}
+
+/* Estilos para: *. */
+* {
+  /* Incluye borde y relleno dentro del ancho y alto indicados. */
+  box-sizing: border-box;
+}
+
+/* Estilos para: body. */
+body {
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0;
+}
+
+/* Estilos para: a. */
+a {
+  /* Color del texto. */
+  color: inherit;
+  /* Separa el subrayado de las letras. */
+  text-underline-offset: 5px;
+}
+
+/* Estilos para: button,input. */
+button,input {
+  font: inherit;
+}
+
+/* Estilos para: button,a,input. */
+button,a,input {
+  /* Color del destello al tocar un elemento en navegadores compatibles. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Estilos para: button. */
+button {
+  /* pointer muestra la mano para indicar que se puede pulsar. */
+  cursor: pointer;
+}
+
+/* Estilos para: button:focus-visible,a:focus-visible,input:focus-visible. */
+button:focus-visible,a:focus-visible,input:focus-visible {
+  /* Contorno de foco, útil al navegar con el teclado. */
+  outline: 3px solid #3678d8;
+  /* Separa el contorno de foco del borde. */
+  outline-offset: 4px;
+}
+
+/* Estilos para: .contenedor. */
+.contenedor {
+  /* Ancho. % depende del contenedor; px son píxeles CSS. */
+  width: min(1160px,calc(100% - 64px));
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-inline: auto;
+}
+
+/* Estilos para: .encabezado. */
+.encabezado {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Alinea los elementos sobre el eje transversal de flex o dentro de la cuadrícula. */
+  align-items: center;
+  /* Distribuye el espacio sobre el eje principal de flex. */
+  justify-content: space-between;
+}
+
+/* Estilos para: .nombre-sitio. */
+.nombre-sitio {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Alinea los elementos sobre el eje transversal de flex o dentro de la cuadrícula. */
+  align-items: center;
+  /* Controla el subrayado de los enlaces. */
+  text-decoration: none;
+  /* Grosor de la letra; 700 es negrita. */
+  font-weight: 700;
+  /* Separación entre letras. */
+  letter-spacing: -.5px;
+}
+
+/* Estilos para: h1. */
+h1 {
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0 0 24px;
+  /* Grosor de la letra; 700 es negrita. */
+  font-weight: 750;
+}
+
+/* Estilos para: .introduccion. */
+.introduccion {
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0 0 24px;
+}
+
+/* Estilos para: .calculadora. */
+.calculadora {
+  /* Fondo del elemento. */
+  background: var(--blanco);
+  /* Deja espacio arriba al llegar mediante un enlace interno. */
+  scroll-margin-top: 24px;
+}
+
+/* Estilos para: .encabezado-seccion. */
+.encabezado-seccion {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Distribuye el espacio sobre el eje principal de flex. */
+  justify-content: space-between;
+  /* Espacio entre los elementos de una distribución flex o grid. */
+  gap: 24px;
+  /* Alinea los elementos sobre el eje transversal de flex o dentro de la cuadrícula. */
+  align-items: center;
+}
+
+/* Estilos para: h2. */
+h2 {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 32px;
+  /* Separación entre letras. */
+  letter-spacing: -1px;
+  /* Separación entre líneas de texto. */
+  line-height: 1.16;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0;
+}
+
+/* Estilos para: .campo label. */
+.campo label {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+  /* Grosor de la letra; 700 es negrita. */
+  font-weight: 700;
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-bottom: 12px;
+}
+
+/* Estilos para: .opcional. */
+.opcional {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 12px;
+  /* Grosor de la letra; 700 es negrita. */
+  font-weight: 400;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-left: 4px;
+}
+
+/* Estilos para: .contenedor-entrada. */
+.contenedor-entrada {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Alinea los elementos sobre el eje transversal de flex o dentro de la cuadrícula. */
+  align-items: center;
+  /* Grosor, tipo y color del borde; 0 lo elimina. */
+  border: 1px solid #c8d8e8;
+  /* hidden recorta lo que sobresale del contenedor. */
+  overflow: hidden;
+}
+
+/* Estilos para: .contenedor-entrada:focus-within. */
+.contenedor-entrada:focus-within {
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-color: var(--azul);
+  /* Agrega una sombra. */
+  box-shadow: 0 0 0 2px #245cba22;
+}
+
+/* Estilos para: .contenedor-entrada input. */
+.contenedor-entrada input {
+  /* Ancho. % depende del contenedor; px son píxeles CSS. */
+  width: 100%;
+  /* Límite mínimo del ancho; 0 permite encoger dentro de una columna. */
+  min-width: 0;
+  /* Grosor, tipo y color del borde; 0 lo elimina. */
+  border: 0;
+  /* Fondo del elemento. */
+  background: transparent;
+  /* Color del texto. */
+  color: var(--azul-oscuro);
+  /* Contorno de foco, útil al navegar con el teclado. */
+  outline: none;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 18px;
+}
+
+/* Estilos para: .contenedor-entrada span. */
+.contenedor-entrada span {
+  /* Controla cuánto se reduce el elemento si falta espacio. */
+  flex-shrink: 0;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 12px;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-right: 12px;
+}
+
+/* Estilos para: .contenedor-entrada:has([aria-invalid="true"]). */
+.contenedor-entrada:has([aria-invalid="true"]) {
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-color: #ad3838;
+}
+
+/* Estilos para: .error-campo. */
+.error-campo {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 12px;
+  /* Color del texto. */
+  color: #a32a2a;
+  /* Separación entre líneas de texto. */
+  line-height: 1.5;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 7px 0 0;
+  /* Alto mínimo reservado. */
+  min-height: 18px;
+}
+
+/* Estilos para: .pie-formulario. */
+.pie-formulario {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Espacio entre los elementos de una distribución flex o grid. */
+  gap: 24px;
+  /* Alinea los elementos sobre el eje transversal de flex o dentro de la cuadrícula. */
+  align-items: center;
+}
+
+/* Estilos para: fieldset. */
+fieldset {
+  /* Espacio interior entre el contenido y el borde. */
+  padding: 0;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0;
+  /* Grosor, tipo y color del borde; 0 lo elimina. */
+  border: 0;
+}
+
+/* Estilos para: legend. */
+legend {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+  /* Grosor de la letra; 700 es negrita. */
+  font-weight: 700;
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-bottom: 12px;
+}
+
+/* Estilos para: .opcion-recorrido. */
+.opcion-recorrido {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: inline-flex;
+  /* Alinea los elementos sobre el eje transversal de flex o dentro de la cuadrícula. */
+  align-items: center;
+  /* Espacio entre los elementos de una distribución flex o grid. */
+  gap: 8px;
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-right: 20px;
+  /* pointer muestra la mano para indicar que se puede pulsar. */
+  cursor: pointer;
+}
+
+/* Estilos para: .opcion-recorrido input. */
+.opcion-recorrido input {
+  /* Color de controles como los botones de opción. */
+  accent-color: var(--azul);
+  /* Ancho. % depende del contenedor; px son píxeles CSS. */
+  width: 17px;
+  /* Alto del elemento. */
+  height: 17px;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0;
+}
+
+/* Estilos para: .acciones. */
+.acciones {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Espacio entre los elementos de una distribución flex o grid. */
+  gap: 12px;
+}
+
+/* Estilos para: button. */
+button {
+  /* Espacio interior entre el contenido y el borde. */
+  padding: 15px 23px;
+  /* Redondea las esquinas. */
+  border-radius: 9px;
+  /* Grosor, tipo y color del borde; 0 lo elimina. */
+  border: 1px solid transparent;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+  /* Grosor de la letra; 700 es negrita. */
+  font-weight: 700;
+}
+
+/* Estilos para: .boton-principal. */
+.boton-principal {
+  /* Color del texto. */
+  color: white;
+}
+
+/* Estilos para: .boton-secundario. */
+.boton-secundario {
+  /* Fondo del elemento. */
+  background: white;
+}
+
+/* Estilos para: .boton-secundario:hover. */
+.boton-secundario:hover {
+  /* Fondo del elemento. */
+  background: var(--celeste);
+}
+
+/* Estilos para: .resumen-errores. */
+.resumen-errores {
+  /* Color del texto. */
+  color: #a32a2a;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+}
+
+/* Estilos para: .oculto. */
+.oculto {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: none!important;
+}
+
+/* Estilos para: .resultado. */
+.resultado {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-top: 30px;
+  /* Espacio interior entre el contenido y el borde. */
+  padding: 28px;
+  /* Fondo del elemento. */
+  background: var(--celeste);
+  /* Redondea las esquinas. */
+  border-radius: 4px 16px 16px 4px;
+}
+
+/* Estilos para: .titulo-resultado. */
+.titulo-resultado {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 28px;
+  /* Separación entre letras. */
+  letter-spacing: -.7px;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0 0 12px;
+}
+
+/* Estilos para: .mensaje-resultado. */
+.mensaje-resultado {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Separación entre líneas de texto. */
+  line-height: 1.7;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 8px 0;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+}
+
+/* Estilos para: .resultado strong. */
+.resultado strong {
+  /* Color del texto. */
+  color: var(--azul-oscuro);
+}
+
+/* Estilos para: .resultado.insuficiente. */
+.resultado.insuficiente {
+  /* Fondo del elemento. */
+  background: #fff4ef;
+}
+
+/* Estilos para: .resultado.exacto. */
+.resultado.exacto {
+  /* Fondo del elemento. */
+  background: #f5f2fc;
+}
+
+/* Estilos para: .detalles-resultado. */
+.detalles-resultado {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Permite pasar elementos a otra fila si no entran. */
+  flex-wrap: wrap;
+  /* Espacio entre los elementos de una distribución flex o grid. */
+  gap: 12px 30px;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 22px 0 0;
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-top: 20px;
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-top: 1px solid #c9d8e7;
+}
+
+/* Estilos para: .detalles-resultado .dato-resultado. */
+.detalles-resultado .dato-resultado {
+  /* Permite que el elemento crezca o se reduzca dentro de flex. */
+  flex: 1;
+  /* Límite mínimo del ancho; 0 permite encoger dentro de una columna. */
+  min-width: 130px;
+}
+
+/* Estilos para: .etiqueta-resultado. */
+.etiqueta-resultado {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 13px;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-bottom: 8px;
+}
+
+/* Estilos para: .valor-resultado. */
+.valor-resultado {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 22px;
+  /* Grosor de la letra; 700 es negrita. */
+  font-weight: 700;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0;
+}
+
+/* Estilos para: footer. */
+footer {
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-top: 1px solid var(--borde-claro);
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-block: 24px;
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: flex;
+  /* Distribuye el espacio sobre el eje principal de flex. */
+  justify-content: space-between;
+  /* Espacio entre los elementos de una distribución flex o grid. */
+  gap: 20px;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 12px;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+}
+
+/* Estilos para: footer a. */
+footer a {
+  /* Controla los saltos de línea del texto. */
+  white-space: nowrap;
+}
+
+/* Estilos para: .pagina-viaje. */
+.pagina-viaje {
+  /* relative sirve de referencia; absolute coloca el elemento respecto a su contenedor de referencia. */
+  position: relative;
+  /* Mantiene el orden de las capas dentro de este bloque. */
+  isolation: isolate;
+  /* Fondo del elemento. */
+  background: #eaf4fd;
+}
+
+/* Estilos para: .fondo-portada. */
+.fondo-portada {
+  /* relative sirve de referencia; absolute coloca el elemento respecto a su contenedor de referencia. */
+  position: absolute;
+  /* Orden de las capas: un valor menor queda detrás. */
+  z-index: -1;
+  /* Distancia a los bordes: arriba, derecha, abajo e izquierda. */
+  inset: 0 0 auto;
+  /* Alto del elemento. */
+  height: 530px;
+  /* Fondo del elemento. */
+  background: #092240;
+  /* hidden recorta lo que sobresale del contenedor. */
+  overflow: hidden;
+}
+
+/* Estilos para: .fondo-portada img. */
+.fondo-portada img {
+  /* Ancho. % depende del contenedor; px son píxeles CSS. */
+  width: 100%;
+  /* Alto del elemento. */
+  height: 100%;
+  /* cover llena el espacio con la imagen, recortando si hace falta. */
+  object-fit: cover;
+  /* Indica qué parte de la imagen se prioriza al encajarla. */
+  object-position: right center;
+}
+
+/* Estilos para: .fondo-portada::after. */
+.fondo-portada::after {
+  /* Contenido de un elemento generado por CSS, como ::after. */
+  content: "";
+  /* relative sirve de referencia; absolute coloca el elemento respecto a su contenedor de referencia. */
+  position: absolute;
+  /* Distancia a los bordes: arriba, derecha, abajo e izquierda. */
+  inset: 0;
+  /* Fondo del elemento. */
+  background: linear-gradient(90deg,#061d3cdf, #061d3c65 45%,transparent 72%);
+}
+
+/* Estilos para: .pagina-viaje .encabezado. */
+.pagina-viaje .encabezado {
+  /* Color del texto. */
+  color: #fff;
+  /* Grosor, tipo y color del borde; 0 lo elimina. */
+  border: 0;
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-block: 25px;
+}
+
+/* Estilos para: .pagina-viaje .nombre-sitio. */
+.pagina-viaje .nombre-sitio {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 23px;
+}
+
+/* Estilos para: .pagina-viaje .portada. */
+.pagina-viaje .portada {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Alto mínimo reservado. */
+  min-height: 375px;
+  /* Espacio interior entre el contenido y el borde. */
+  padding: 30px 0 85px;
+  /* Color del texto. */
+  color: #fff;
+}
+
+/* Estilos para: .pagina-viaje h1. */
+.pagina-viaje h1 {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: clamp(48px,5.5vw,72px);
+  /* Separación entre líneas de texto. */
+  line-height: 1.08;
+  /* Separación entre letras. */
+  letter-spacing: -2.6px;
+  /* Límite máximo del ancho. */
+  max-width: 610px;
+}
+
+/* Estilos para: .pagina-viaje .introduccion. */
+.pagina-viaje .introduccion {
+  /* Color del texto. */
+  color: #e7f0ff;
+  /* Límite máximo del ancho. */
+  max-width: 450px;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 19px;
+  /* Separación entre líneas de texto. */
+  line-height: 1.6;
+}
+
+/* Estilos para: .pagina-viaje .calculadora. */
+.pagina-viaje .calculadora {
+  /* relative sirve de referencia; absolute coloca el elemento respecto a su contenedor de referencia. */
+  position: relative;
+  /* Grosor, tipo y color del borde; 0 lo elimina. */
+  border: 1px solid #77a9e7;
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-top: 3px solid #3482e7;
+  /* Redondea las esquinas. */
+  border-radius: 22px;
+  /* Espacio interior entre el contenido y el borde. */
+  padding: 32px 38px;
+  /* Agrega una sombra. */
+  box-shadow: 0 16px 40px #143e6812;
+}
+
+/* Estilos para: .pagina-viaje .encabezado-seccion. */
+.pagina-viaje .encabezado-seccion {
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-bottom: 24px;
+}
+
+/* Estilos para: .columnas-viaje. */
+.columnas-viaje {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: grid;
+  /* Define las columnas; fr reparte el espacio disponible. */
+  grid-template-columns: 1fr 1fr;
+  /* Espacio entre los elementos de una distribución flex o grid. */
+  gap: 38px;
+}
+
+/* Estilos para: .grupo-viaje. */
+.grupo-viaje {
+  /* Límite mínimo del ancho; 0 permite encoger dentro de una columna. */
+  min-width: 0;
+}
+
+/* Estilos para: .grupo-viaje+ .grupo-viaje. */
+.grupo-viaje+ .grupo-viaje {
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-left: 1px solid #d0e0f1;
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-left: 38px;
+}
+
+/* Estilos para: .grupo-viaje h3. */
+.grupo-viaje h3 {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 22px;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0 0 22px;
+  /* Separación entre letras. */
+  letter-spacing: -.5px;
+}
+
+/* Estilos para: .grupo-viaje fieldset. */
+.grupo-viaje fieldset {
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-top: 22px;
+}
+
+/* Estilos para: .pagina-viaje .error-campo:empty. */
+.pagina-viaje .error-campo:empty {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: none;
+}
+
+/* Estilos para: .grupo-viaje .campo+.campo. */
+.grupo-viaje .campo+.campo {
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-top: 20px;
+}
+
+/* Estilos para: .pagina-viaje .contenedor-entrada. */
+.pagina-viaje .contenedor-entrada {
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-color: #9bb9dc;
+  /* Redondea las esquinas. */
+  border-radius: 8px;
+  /* Fondo del elemento. */
+  background: #fcfdff;
+}
+
+/* Estilos para: .pagina-viaje .contenedor-entrada input. */
+.pagina-viaje .contenedor-entrada input {
+  /* Espacio interior entre el contenido y el borde. */
+  padding: 13px 14px;
+}
+
+/* Estilos para: .pagina-viaje .pie-formulario. */
+.pagina-viaje .pie-formulario {
+  /* Distribuye el espacio sobre el eje principal de flex. */
+  justify-content: flex-end;
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-top: 22px;
+}
+
+/* Estilos para: .grupo-viaje .campo-precio. */
+.grupo-viaje .campo-precio {
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-top: 22px;
+  /* Límite máximo del ancho. */
+  max-width: 400px;
+}
+
+/* Estilos para: .pagina-viaje .boton-secundario. */
+.pagina-viaje .boton-secundario {
+  /* Ajusta el borde indicado por esta propiedad. */
+  border-color: transparent;
+  /* Color del texto. */
+  color: var(--azul);
+}
+
+/* Estilos para: .pagina-viaje .boton-principal. */
+.pagina-viaje .boton-principal {
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-inline: 40px;
+  /* Fondo del elemento. */
+  background: #1756c3;
+}
+
+/* Estilos para: .pagina-viaje .nota-breve. */
+.pagina-viaje .nota-breve {
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-block: 28px;
+}
+
+/* Estilos para: .enlace-ayuda. */
+.enlace-ayuda {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+  /* Separación entre líneas de texto. */
+  line-height: 1.5;
+  /* Color del texto. */
+  color: var(--azul);
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-top: 10px;
+}
+
+/* Estilos para: .enlace-ayuda span. */
+.enlace-ayuda span {
+  /* Define cómo se distribuye o se oculta el elemento. */
+  display: block;
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 12px;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+}
+
+/* Estilos para: .indicacion-formulario. */
+.indicacion-formulario {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+  /* Separación entre líneas de texto. */
+  line-height: 1.6;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: -14px 0 26px;
+}
+
+/* Estilos para: .nota-breve. */
+.nota-breve {
+  /* Espacio interior entre el contenido y el borde. */
+  padding: 32px 4px;
+  /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  margin-bottom: 12px;
+  /* Color del texto. */
+  color: var(--gris-azulado);
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 14px;
+  /* Separación entre líneas de texto. */
+  line-height: 1.7;
+}
+
+/* Estilos para: .nota-breve h2. */
+.nota-breve h2 {
+  /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+  font-size: 20px;
+  /* Separación entre letras. */
+  letter-spacing: 0;
+  /* Color del texto. */
+  color: var(--azul-oscuro);
+}
+
+/* Estilos para: .nota-breve p. */
+.nota-breve p {
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 10px 0 6px;
+}
+
+/* Las listas con viñetas y las numeradas comparten espacios y tipografía. */
+/* La coma permite aplicar la misma regla a ambos tipos de lista. */
+.nota-breve ul,
+.nota-breve ol {
+  /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+  padding-left: 20px;
+  /* Espacio exterior. Cuatro valores: arriba, derecha, abajo, izquierda. */
+  margin: 0;
+}
+
+/* Ajustes que solo se aplican al cumplirse este ancho de pantalla. */
+@media(max-width:600px) {
+  /* Estilos para: .encabezado-seccion. */
+  .encabezado-seccion {
+    /* Define cómo se distribuye o se oculta el elemento. */
+    display: block;
+  }
+  
+  /* Estilos para: h2. */
+  h2 {
+    /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+    font-size: 28px;
+  }
+  
+  /* Estilos para: footer. */
+  footer {
+    /* row organiza en fila; column organiza uno debajo de otro. */
+    flex-direction: column;
+    /* Separación entre líneas de texto. */
+    line-height: 1.6;
+  }
+  
+  /* Estilos para: .resultado. */
+  .resultado {
+    /* Espacio interior entre el contenido y el borde. */
+    padding: 20px;
+  }
+  
+  /* Estilos para: .titulo-resultado. */
+  .titulo-resultado {
+    /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+    font-size: 25px;
+  }
+  
+  /* Ajustes que solo se aplican al cumplirse este ancho de pantalla. */
+}
+@media(max-width:700px) {
+  /* Estilos para: .pagina-viaje .contenedor. */
+  .pagina-viaje .contenedor {
+    /* Ancho. % depende del contenedor; px son píxeles CSS. */
+    width: calc(100% - 36px);
+  }
+  
+  /* Estilos para: .fondo-portada. */
+  .fondo-portada {
+    /* Alto del elemento. */
+    height: 570px;
+  }
+  
+  /* Estilos para: .fondo-portada img. */
+  .fondo-portada img {
+    /* relative sirve de referencia; absolute coloca el elemento respecto a su contenedor de referencia. */
+    position: absolute;
+    /* Distancia al lado indicado al posicionar el elemento. */
+    bottom: 0;
+    /* Alto del elemento. */
+    height: 270px;
+    /* Indica qué parte de la imagen se prioriza al encajarla. */
+    object-position: right bottom;
+  }
+  
+  /* Estilos para: .fondo-portada::after. */
+  .fondo-portada::after {
+    /* Fondo del elemento. */
+    background: linear-gradient(180deg,#061d3cf5 0%,#061d3ca8 35%,#061d3c0a 72%);
+  }
+  
+  /* Estilos para: .pagina-viaje .encabezado. */
+  .pagina-viaje .encabezado {
+    /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+    padding-block: 20px;
+  }
+  
+  /* Estilos para: .pagina-viaje .nombre-sitio. */
+  .pagina-viaje .nombre-sitio {
+    /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+    font-size: 18px;
+  }
+  
+  /* Estilos para: .pagina-viaje .portada. */
+  .pagina-viaje .portada {
+    /* Alto mínimo reservado. */
+    min-height: 480px;
+    /* Espacio interior entre el contenido y el borde. */
+    padding: 15px 0 210px;
+  }
+  
+  /* Estilos para: .pagina-viaje h1. */
+  .pagina-viaje h1 {
+    /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+    font-size: 46px;
+    /* Separación entre letras. */
+    letter-spacing: -2px;
+    /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+    margin-bottom: 18px;
+  }
+  
+  /* Estilos para: .pagina-viaje .introduccion. */
+  .pagina-viaje .introduccion {
+    /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+    font-size: 16px;
+    /* Límite máximo del ancho. */
+    max-width: 330px;
+  }
+  
+  /* Estilos para: .pagina-viaje .calculadora. */
+  .pagina-viaje .calculadora {
+    /* Espacio interior entre el contenido y el borde. */
+    padding: 25px 20px;
+  }
+  
+  /* Estilos para: .columnas-viaje. */
+  .columnas-viaje {
+    /* Define las columnas; fr reparte el espacio disponible. */
+    grid-template-columns: 1fr;
+    /* Espacio entre los elementos de una distribución flex o grid. */
+    gap: 28px;
+  }
+  
+  /* Estilos para: .grupo-viaje+.grupo-viaje. */
+  .grupo-viaje+.grupo-viaje {
+    /* Ajusta el borde indicado por esta propiedad. */
+    border-left: 0;
+    /* Ajusta el borde indicado por esta propiedad. */
+    border-top: 1px solid #d0e0f1;
+    /* Espacio interior entre el contenido y el borde. */
+    padding: 24px 0 0;
+  }
+  
+  /* Estilos para: .grupo-viaje h3. */
+  .grupo-viaje h3 {
+    /* Tamaño de la letra. clamp permite adaptarlo entre un mínimo y un máximo. */
+    font-size: 20px;
+    /* Espacio exterior en el lado indicado; inline es horizontal y block vertical en esta página. */
+    margin-bottom: 18px;
+  }
+  
+  /* Estilos para: .pagina-viaje .pie-formulario. */
+  .pagina-viaje .pie-formulario {
+    /* row organiza en fila; column organiza uno debajo de otro. */
+    flex-direction: column;
+    /* Alinea los elementos sobre el eje transversal de flex o dentro de la cuadrícula. */
+    align-items: stretch;
+  }
+  
+  /* Estilos para: .pagina-viaje .acciones. */
+  .pagina-viaje .acciones {
+    /* Distribuye el espacio sobre el eje principal de flex. */
+    justify-content: flex-end;
+  }
+  
+  /* Estilos para: .pagina-viaje .acciones button. */
+  .pagina-viaje .acciones button {
+    /* Permite que el elemento crezca o se reduzca dentro de flex. */
+    flex: 1;
+    /* Espacio interior en el lado indicado; inline es horizontal y block vertical en esta página. */
+    padding-inline: 15px;
+  }
+  
+}
