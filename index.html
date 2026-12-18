@@ -1,59 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
-    <!-- UTF-8 permite mostrar correctamente tildes, la ñ y otros caracteres. -->
     <meta charset="UTF-8">
-    <!-- Permite adaptar el tamaño de la página a la pantalla del celular. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Descripción breve que pueden usar los buscadores. -->
     <meta name="description" content="Calculá si el combustible de tu moto alcanza para tu próximo viaje, su autonomía y el costo estimado.">
-    <!-- Este título aparece en la pestaña del navegador. -->
     <title>¿Llego con este tanque? · Autonomía en moto</title>
-    <!-- Conectamos este HTML con el archivo que define colores, tamaños y espacios. -->
     <link rel="stylesheet" href="styles.css">
-    <!-- El favicon es la imagen pequeña de la pestaña. Usamos la imagen existente para evitar buscar un favicon.ico inexistente. -->
       </head>
-  <!-- Desde aquí empieza lo que se muestra en la página. Las clases conectan el HTML con el CSS. -->
   <body class="pagina-viaje">
-    <!-- Imagen de portada. El CSS la coloca detrás del título. -->
     <div class="fondo-portada">
-      <!-- src indica el archivo; alt describe la imagen si no se ve o se usa un lector de pantalla. -->
       <img src="triax-ruta.png" alt="Triax Adventure azul junto a una ruta de montaña; montaje ilustrativo" fetchpriority="high">
     </div>
-    <!-- Encabezado con el nombre del sitio y un enlace para regresar al inicio. -->
     <header class="encabezado contenedor">
       <a class="nombre-sitio" href="#inicio">Autonomía en moto</a>
     </header>
-    <!-- Contenido principal. Un id es un nombre único para encontrar este elemento. -->
     <main id="inicio" class="contenedor">
-      <!-- Presentación del proyecto. aria-labelledby vincula la sección con su título. -->
       <section class="portada" aria-labelledby="titulo">
         <div>
-          <!-- Título principal. br hace un salto de línea dentro del texto. -->
           <h1 id="titulo">¿Llego con<br>este tanque?</h1>
           <p class="introduccion">Antes de salir, calculá si el combustible que tenés alcanza para ir y volver.</p>
         </div>
       </section>
-      <!-- Calculadora: reúne los campos, los botones y la respuesta. -->
       <section id="calculadora" class="calculadora" aria-labelledby="calculo-titulo">
         <div class="encabezado-seccion">
           <h2 id="calculo-titulo">Datos del viaje</h2>
         </div>
         <p class="indicacion-formulario">Ingresá la distancia de ida y elegí si también vas a volver.</p>
-        <!-- Formulario. novalidate deja la validación a nuestro JavaScript para mostrar nuestros propios mensajes. -->
         <form id="formulario-viaje" novalidate>
-          <!-- En pantalla grande, el CSS distribuye estos grupos en dos columnas. -->
           <div class="columnas-viaje">
-            <!-- Grupo de campos relacionados: recorrido o datos de la moto. -->
             <div class="grupo-viaje">
               <h3>Tu recorrido</h3>
-              <!-- Un campo reúne su etiqueta, la caja para escribir y su mensaje de error. -->
               <div class="campo">
-                <!-- for coincide con el id del campo: al tocar el texto también seleccionamos la caja. -->
                 <label for="distancia">Distancia de ida</label>
                 <div class="contenedor-entrada">
-                  <!-- value se lee desde JavaScript. placeholder es solo un ejemplo, no un dato ingresado. inputmode sugiere teclado decimal. -->
-                  <!-- El campo es de texto para aceptar coma o punto decimal. El atributo required indica que es obligatorio. -->
                   <input
                     id="distancia"
                     name="distancia"
@@ -65,13 +44,10 @@
                   >
                   <span>km</span>
                 </div>
-                <!-- JavaScript escribe el error aquí. aria-describedby lo conecta con el campo. -->
                 <p id="distancia-error" class="error-campo"></p>
               </div>
-              <!-- Agrupa las opciones del viaje; legend es el título de ese grupo. -->
               <fieldset>
                 <legend>¿Cómo es tu viaje?</legend>
-                <!-- Los radios comparten name: solo se puede elegir uno. checked marca la opción inicial. -->
                 <label class="opcion-recorrido">
                   <input
                     type="radio"
@@ -80,7 +56,6 @@
                     checked
                   > Solo ida
                 </label>
-                <!-- Los radios comparten name: solo se puede elegir uno. checked marca la opción inicial. -->
                 <label class="opcion-recorrido">
                   <input
                     type="radio"
@@ -89,13 +64,9 @@
                   > Ida y vuelta
                 </label>
               </fieldset>
-              <!-- Un campo reúne su etiqueta, la caja para escribir y su mensaje de error. -->
               <div class="campo campo-precio">
-                <!-- for coincide con el id del campo: al tocar el texto también seleccionamos la caja. -->
                 <label for="precio">Precio por litro <span class="opcional">opcional</span></label>
                 <div class="contenedor-entrada">
-                  <!-- value se lee desde JavaScript. placeholder es solo un ejemplo, no un dato ingresado. inputmode sugiere teclado decimal. -->
-                  <!-- El campo es de texto para aceptar coma o punto decimal. El precio es opcional, por eso no lleva el atributo required. -->
                   <input
                     id="precio"
                     name="precio"
@@ -106,10 +77,7 @@
                   >
                   <span>$/L</span>
                 </div>
-                <!-- JavaScript escribe el error aquí. aria-describedby lo conecta con el campo. -->
                 <p id="precio-error" class="error-campo"></p>
-                <!-- El destino self abre el enlace en esta misma pestaña. href indica la dirección del sitio. -->
-                <!-- Usamos la misma clase de la ayuda de consumo para conservar su apariencia. -->
                 <a
                   class="enlace-ayuda"
                   href="https://www.precionafta.com.ar/precios"
@@ -120,16 +88,11 @@
                 </a>
               </div>
             </div>
-            <!-- Grupo de campos relacionados: recorrido o datos de la moto. -->
             <div class="grupo-viaje">
               <h3>Tu moto</h3>
-              <!-- Un campo reúne su etiqueta, la caja para escribir y su mensaje de error. -->
               <div class="campo">
-                <!-- for coincide con el id del campo: al tocar el texto también seleccionamos la caja. -->
                 <label for="litros">Combustible disponible</label>
                 <div class="contenedor-entrada">
-                  <!-- value se lee desde JavaScript. placeholder es solo un ejemplo, no un dato ingresado. inputmode sugiere teclado decimal. -->
-                  <!-- El campo es de texto para aceptar coma o punto decimal. El atributo required indica que es obligatorio. -->
                   <input
                     id="litros"
                     name="litros"
@@ -141,16 +104,11 @@
                   >
                   <span>L</span>
                 </div>
-                <!-- JavaScript escribe el error aquí. aria-describedby lo conecta con el campo. -->
                 <p id="litros-error" class="error-campo"></p>
               </div>
-              <!-- Un campo reúne su etiqueta, la caja para escribir y su mensaje de error. -->
               <div class="campo">
-                <!-- for coincide con el id del campo: al tocar el texto también seleccionamos la caja. -->
                 <label for="consumo">Consumo de tu moto</label>
                 <div class="contenedor-entrada">
-                  <!-- value se lee desde JavaScript. placeholder es solo un ejemplo, no un dato ingresado. inputmode sugiere teclado decimal. -->
-                  <!-- El campo es de texto para aceptar coma o punto decimal. El atributo required indica que es obligatorio. -->
                   <input
                     id="consumo"
                     name="consumo"
@@ -162,7 +120,6 @@
                   >
                   <span>L/100 km</span>
                 </div>
-                <!-- El destino blank abre otra pestaña. noopener impide que esa pestaña controle la original. -->
                 <a
                   class="enlace-ayuda"
                   href="https://lamoto.com.ar/noticias/honda-glh-150-dos-motos-150-cc-mas-baratas-que-consumen-menos/"
@@ -172,46 +129,35 @@
                   Consultar referencias de consumo de motos de 150 cc
                   <span>(abre en otra pestaña)</span>
                 </a>
-                <!-- JavaScript escribe el error aquí. aria-describedby lo conecta con el campo. -->
                 <p id="consumo-error" class="error-campo"></p>
               </div>
             </div>
           </div>
           <div class="pie-formulario">
-            <!-- reset restablece los campos; submit dispara el cálculo en script.js. -->
             <div class="acciones">
               <button type="reset" class="boton-secundario">Limpiar</button>
               <button type="submit" class="boton-principal">¿Me alcanza?</button>
             </div>
           </div>
-          <!-- Mensaje general de error. La clase oculto lo oculta al principio y el rol de alerta permite anunciarlo a los lectores de pantalla. -->
           <p id="error-general" class="resumen-errores oculto" role="alert"></p>
         </form>
-        <!-- Aquí JavaScript escribe el resultado. aria-live anuncia los cambios y aria-atomic pide leer el bloque completo. -->
         <output id="resultado" class="resultado oculto" form="formulario-viaje" for="distancia litros consumo precio" aria-live="polite" aria-atomic="true"></output>
-        <!-- Aviso que aparece si el navegador tiene JavaScript desactivado. -->
         <noscript>
           <p>Activá JavaScript en tu navegador para calcular el viaje.</p>
         </noscript>
       </section>
-      <!-- Esta sección explica cómo usar el formulario en tres pasos. -->
       <section class="nota-breve" aria-labelledby="pasos-titulo">
         <h2 id="pasos-titulo">Cómo usar la calculadora</h2>
         <p>Completá los datos del viaje y de tu moto para obtener una estimación.</p>
-        <!-- ol crea una lista ordenada: el navegador numera los pasos automáticamente. -->
-        <!-- Cada li es un paso. El orden indica qué hacer primero y qué hacer después. -->
         <ol>
           <li>Ingresá la distancia de ida y elegí si también vas a volver.</li>
           <li>Completá los litros disponibles y el consumo en litros cada 100 km. El precio por litro es opcional.</li>
           <li>Presioná «¿Me alcanza?» para ver la autonomía, el combustible necesario y, si ingresaste el precio, el costo.</li>
         </ol>
       </section>
-      <!-- Recomendaciones que acompañan el cálculo. -->
       <section id="como-funciona" class="nota-breve" aria-labelledby="guia-titulo">
         <h2 id="guia-titulo">Antes de salir</h2>
         <p>El resultado es una estimación.</p>
-        <!-- ul crea una lista desordenada con viñetas: las recomendaciones no son pasos consecutivos. -->
-        <!-- Cada li contiene una recomendación. -->
         <ul>
           <li>Usá el consumo promedio de tu moto.</li>
           <li>El viento, la carga y el terreno pueden cambiar el consumo.</li>
@@ -219,12 +165,10 @@
         </ul>
       </section>
     </main>
-    <!-- Pie de página con un texto y un enlace de regreso. -->
     <footer class="contenedor">
   
       <a href="#inicio">Volver al inicio</a>
     </footer>
-    <!-- Cargamos JavaScript al final para que los elementos del formulario ya existan. -->
     <script src="script.js"></script>
   </body>
 </html>
